@@ -5,7 +5,7 @@
 - **Project title:** Never Solve It Twice
 - **Theme:** Challenge 2: Never Solve It Twice
 - **Public GitHub repository:** https://github.com/agitdut/never-solve-it-twice
-- **Demo video (under 5 minutes):** https://raw.githubusercontent.com/agitdut/never-solve-it-twice/main/video/demo-vo.mp4 (2:25, English synthetic narration plus burned-in captions)
+- **Demo video (under 5 minutes):** https://cdn.jsdelivr.net/gh/agitdut/never-solve-it-twice@main/video/demo-vo.mp4 (2:25, English synthetic narration plus burned-in captions)
 
 ## One-line summary
 
@@ -111,7 +111,7 @@ and datapack if you want a fresh Cloud run.
 ## Links
 
 - Repository: https://github.com/agitdut/never-solve-it-twice
-- Video: https://raw.githubusercontent.com/agitdut/never-solve-it-twice/main/video/demo-vo.mp4
+- Video: https://cdn.jsdelivr.net/gh/agitdut/never-solve-it-twice@main/video/demo-vo.mp4
 - Recorded evidence in the repository: `cloud_run_2026-12-17.json`, `cross_agent_check_2026-12-17.json`
 - Presentation: `presentation.pdf`
 - Source archive: `never-solve-it-twice-source.zip` (built for the form upload)
