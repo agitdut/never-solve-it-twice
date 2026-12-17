@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:10,371
+Support teams keep paying full price for the same problem. Never Solve It Twice gives three support agents one shared Meko memory, and makes them search before solving.
+
+2
+00:00:10,371 --> 00:00:25,084
+Every ticket starts with Meko context search. A deterministic guard reuses a fix only on a strong hit with at least three distinct symptom terms. New cases are learned, unknowns are escalated, and no paid model is involved.
+
+3
+00:00:25,084 --> 00:00:41,015
+Here is the recorded Cloud run, using synthetic tickets. Ticket T one oh one is new: webhook deliveries are timing out. With no learned case to reuse, the agent does the full ten step diagnosis, then stores the root cause and fix in Meko.
+
+4
+00:00:41,015 --> 00:00:54,767
+Later, the same problem returns in different words. Meko ranks the learned webhook timeout case first, with a score of zero point six zero six four. The guard accepts it, so the repeat takes three steps instead of ten.
+
+5
+00:00:54,767 --> 00:01:14,927
+One honest limit: in the core stream, repeats returned to the agent that learned the case. So we ran a separate search only Cloud check, with a fresh conversation for each agent. In six searches, every case was learned by a different agent, Meko ranked the correct case first six times out of six, and nothing new was written.
+
+6
+00:01:14,927 --> 00:01:27,650
+Memory also has to know when to say no. This webhook ticket is about an invalid signature, not a timeout. Meko's top score is lower, the guard refuses the neighbour's fix, and the case is solved fresh.
+
+7
+00:01:27,650 --> 00:01:35,735
+And when nothing matches with confidence, the agent escalates. A printer that smells like toast does not get an invented fix.
+
+8
+00:01:35,735 --> 00:01:54,552
+Across thirty six synthetic tickets, twelve cases were learned, all twenty repeats were reused, and Meko ranked the expected case first every time. None of six near misses reused the wrong fix, and all four unknowns escalated. The labelled step model falls from eight point six seven to three.
+
+9
+00:01:54,552 --> 00:02:04,251
+The local interface makes the same stream inspectable: agents, decisions, trace, and metrics, with no dependencies. This screen is an offline replay.
+
+10
+00:02:04,251 --> 00:02:18,268
+The project is offline by default. Cloud access is explicit opt in, capped, and never retries, because the free allowance does not renew. The trace stayed local, and the stream should not be run again into the same data pack.
+
+11
+00:02:18,268 --> 00:02:25,120
+Search before solving. Learn from every fix. Never solve it twice.

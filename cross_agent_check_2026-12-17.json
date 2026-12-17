@@ -1,0 +1,212 @@
+{
+  "status": "completed_cross_agent_search_only_check",
+  "date_wib": "2026-12-17",
+  "endpoint": "https://mcp.mekodata.ai/mcp",
+  "auth": "API key via secure connection surrogate; value never seen, in env, files or logs of this project",
+  "design": "Search-only check against the 12 cases already stored by the core run. One fresh conversation per searching logical agent (3 total), 2 searches each, every expected case learned_by a different agent. Queries are the recorded reworded repeat texts. The three logical agents deliberately share one Meko agent_id and datapack: the live schema says agent_id scopes memory lookups, so sharing it is the shared-memory design; learned_by in the stored record distinguishes who learned each case. 0 memory_add, no retries, stream not re-run.",
+  "calls": {
+    "mcp_handshakes_this_process": 2,
+    "tools_list_precheck": 1,
+    "mcp_handshakes_precheck": 2,
+    "conversation_create": 3,
+    "context_search": 6,
+    "memory_add": 0,
+    "datapack_list": 0
+  },
+  "retries": 0,
+  "result": {
+    "checks": 6,
+    "correct": 6,
+    "meko_top1_correct": 6,
+    "guard_accepted_correct": 6,
+    "top_score_range": [
+      0.6066,
+      0.785
+    ]
+  },
+  "core_run_note": "The core 36-ticket stream itself remains 0/20 cross-agent; this separate check is the cross-agent Cloud evidence.",
+  "checks": [
+    {
+      "searching_agent": "agent-b",
+      "query_ticket": "T-201",
+      "query": "Webhook endpoint is slow to ack, deliveries time out and retry storms follow",
+      "expected_case": "webhook-timeout",
+      "learned_by_recorded": "agent-a",
+      "meko_top_case": "webhook-timeout",
+      "meko_top_learned_by": "agent-a",
+      "meko_top_score": 0.6066,
+      "match_quality": "mid",
+      "retrieved_cases": [
+        "webhook-timeout",
+        "webhook-signature",
+        "rate-limit-429",
+        "password-reset-loop",
+        "api-pagination",
+        "double-charge",
+        "sso-redirect-loop",
+        "email-bounce",
+        "upload-too-large",
+        "account-lockout"
+      ],
+      "guard": {
+        "local_guard_score": 12.829,
+        "matched_terms": 6,
+        "top_guard_case": "webhook-timeout"
+      },
+      "guard_accepted_case": "webhook-timeout",
+      "correct": true
+    },
+    {
+      "searching_agent": "agent-b",
+      "query_ticket": "T-203",
+      "query": "Exported CSV is empty again, download has no rows for yesterday's report",
+      "expected_case": "csv-export-empty",
+      "learned_by_recorded": "agent-c",
+      "meko_top_case": "csv-export-empty",
+      "meko_top_learned_by": "agent-c",
+      "meko_top_score": 0.7102,
+      "match_quality": "mid",
+      "retrieved_cases": [
+        "csv-export-empty",
+        "csv-encoding",
+        "api-pagination",
+        "upload-too-large",
+        "webhook-timeout",
+        "password-reset-loop",
+        "rate-limit-429",
+        "double-charge",
+        "account-lockout",
+        "webhook-signature"
+      ],
+      "guard": {
+        "local_guard_score": 16.742,
+        "matched_terms": 7,
+        "top_guard_case": "csv-export-empty"
+      },
+      "guard_accepted_case": "csv-export-empty",
+      "correct": true
+    },
+    {
+      "searching_agent": "agent-c",
+      "query_ticket": "T-202",
+      "query": "OIDC login loops back to the IdP, callback redirect never completes the session",
+      "expected_case": "sso-redirect-loop",
+      "learned_by_recorded": "agent-b",
+      "meko_top_case": "sso-redirect-loop",
+      "meko_top_learned_by": "agent-b",
+      "meko_top_score": 0.6611,
+      "match_quality": "mid",
+      "retrieved_cases": [
+        "sso-redirect-loop",
+        "password-reset-loop",
+        "account-lockout",
+        "api-pagination",
+        "webhook-timeout",
+        "rate-limit-429",
+        "webhook-signature",
+        "email-bounce",
+        "double-charge",
+        "upload-too-large"
+      ],
+      "guard": {
+        "local_guard_score": 13.854,
+        "matched_terms": 6,
+        "top_guard_case": "sso-redirect-loop"
+      },
+      "guard_accepted_case": "sso-redirect-loop",
+      "correct": true
+    },
+    {
+      "searching_agent": "agent-c",
+      "query_ticket": "T-210",
+      "query": "Billing charged a customer twice again, duplicate invoice payment on the card",
+      "expected_case": "double-charge",
+      "learned_by_recorded": "agent-a",
+      "meko_top_case": "double-charge",
+      "meko_top_learned_by": "agent-a",
+      "meko_top_score": 0.785,
+      "match_quality": "high",
+      "retrieved_cases": [
+        "double-charge",
+        "api-pagination",
+        "password-reset-loop",
+        "rate-limit-429",
+        "sso-redirect-loop",
+        "webhook-timeout",
+        "upload-too-large",
+        "account-lockout",
+        "email-bounce",
+        "webhook-signature"
+      ],
+      "guard": {
+        "local_guard_score": 14.768,
+        "matched_terms": 6,
+        "top_guard_case": "double-charge"
+      },
+      "guard_accepted_case": "double-charge",
+      "correct": true
+    },
+    {
+      "searching_agent": "agent-a",
+      "query_ticket": "T-211",
+      "query": "429 rate limit from the API every morning, retry backoff still not in place",
+      "expected_case": "rate-limit-429",
+      "learned_by_recorded": "agent-b",
+      "meko_top_case": "rate-limit-429",
+      "meko_top_learned_by": "agent-b",
+      "meko_top_score": 0.6544,
+      "match_quality": "mid",
+      "retrieved_cases": [
+        "rate-limit-429",
+        "api-pagination",
+        "webhook-timeout",
+        "upload-too-large",
+        "password-reset-loop",
+        "account-lockout",
+        "double-charge",
+        "sso-redirect-loop",
+        "email-bounce",
+        "webhook-signature"
+      ],
+      "guard": {
+        "local_guard_score": 12.333,
+        "matched_terms": 6,
+        "top_guard_case": "rate-limit-429"
+      },
+      "guard_accepted_case": "rate-limit-429",
+      "correct": true
+    },
+    {
+      "searching_agent": "agent-a",
+      "query_ticket": "T-212",
+      "query": "Password reset token expired before use, email scanner probably prefetched the link",
+      "expected_case": "password-reset-loop",
+      "learned_by_recorded": "agent-c",
+      "meko_top_case": "password-reset-loop",
+      "meko_top_learned_by": "agent-c",
+      "meko_top_score": 0.7008,
+      "match_quality": "mid",
+      "retrieved_cases": [
+        "password-reset-loop",
+        "account-lockout",
+        "webhook-signature",
+        "sso-redirect-loop",
+        "webhook-timeout",
+        "email-bounce",
+        "rate-limit-429",
+        "upload-too-large",
+        "api-pagination",
+        "csv-encoding"
+      ],
+      "guard": {
+        "local_guard_score": 14.304,
+        "matched_terms": 6,
+        "top_guard_case": "password-reset-loop"
+      },
+      "guard_accepted_case": "password-reset-loop",
+      "correct": true
+    }
+  ],
+  "error": null,
+  "ids_omitted": true
+}

@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:14,000
+Three support agents. One shared Meko memory. Search before solving.
+
+2
+00:00:14,000 --> 00:00:32,000
+Deterministic agents, auditable rules, and Meko as the context layer. No paid model.
+
+3
+00:00:32,000 --> 00:00:50,000
+First time, there is no memory to reuse. The full diagnosis is learned into Meko.
+
+4
+00:00:50,000 --> 00:01:08,000
+A reworded repeat. Meko ranks the learned case first, and the guard accepts it.
+
+5
+00:01:08,000 --> 00:01:24,000
+Search-only cross-agent check: six of six correct, nothing new written.
+
+6
+00:01:24,000 --> 00:01:42,000
+Similar words, different root cause. The guard refuses the wrong webhook fix.
+
+7
+00:01:42,000 --> 00:01:56,000
+No confident memory means escalate. The agent never invents a fix.
+
+8
+00:01:56,000 --> 00:02:16,000
+Live retrieval separated repeats, near misses, and unknowns. Steps are a labelled model.
+
+9
+00:02:16,000 --> 00:02:30,000
+Agents, decisions, trace, and metrics in a dependency-free local UI. This screen is offline.
+
+10
+00:02:30,000 --> 00:02:50,000
+Offline by default. Cloud is explicit opt-in, because the free allowance does not renew.
+
+11
+00:02:50,000 --> 00:02:58,000
+Never solve it twice.
